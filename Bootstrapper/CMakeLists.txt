@@ -4,6 +4,9 @@ project(Bootstrapper)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Use static CRT (/MT) - no dependency on vcruntime140.dll, ucrtbase.dll, or msvcp140.dll
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 add_library(${PROJECT_NAME} SHARED src/library.cpp)
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 
